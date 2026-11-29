@@ -1,0 +1,52 @@
+IP OSPF neighbor:
+
+BLD2-RTR-01#sh ip ospf neighbor 
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.0.33        0   FULL/  -        00:00:32    10.10.0.37      GigabitEthernet0/0/0
+
+IP route: 
+
+BLD2-RTR-01#sh ip ospf neighbor 
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.0.33        0   FULL/  -        00:00:32    10.10.0.37      GigabitEthernet0/0/0
+BLD2-RTR-01#
+BLD2-RTR-01#sh ip route
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 10.10.0.37 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 6 subnets, 4 masks
+O       10.10.0.0/27 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       10.10.0.32/30 [110/2] via 10.10.0.37, 4294967273:4294967290:4294967286, GigabitEthernet0/0/0
+C       10.10.0.36/30 is directly connected, GigabitEthernet0/0/0
+L       10.10.0.38/32 is directly connected, GigabitEthernet0/0/0
+C       10.10.0.40/29 is directly connected, GigabitEthernet0/0/1.99
+L       10.10.0.41/32 is directly connected, GigabitEthernet0/0/1.99
+O    192.168.0.0/24 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+     192.168.1.0/25 is subnetted, 2 subnets
+O       192.168.1.0/25 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.1.128/25 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+     192.168.2.0/24 is variably subnetted, 8 subnets, 4 masks
+O       192.168.2.0/26 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.2.64/27 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.2.96/27 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.2.128/27 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.2.160/27 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.2.192/28 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.2.208/28 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+O       192.168.2.224/29 [110/3] via 10.10.0.37, 4294967273:4294967290:4294967276, GigabitEthernet0/0/0
+     192.168.3.0/24 is variably subnetted, 2 subnets, 2 masks
+C       192.168.3.0/27 is directly connected, GigabitEthernet0/0/1.120
+L       192.168.3.1/32 is directly connected, GigabitEthernet0/0/1.120
+O*E2 0.0.0.0/0 [110/1] via 10.10.0.37, 4294967273:4294967290:4294967286, GigabitEthernet0/0/0
+

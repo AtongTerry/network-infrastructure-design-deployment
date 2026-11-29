@@ -1,0 +1,59 @@
+VLAN brief:
+
+BLD1-ACC-02#sh vlan br
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    
+30   ACCT                             active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+70   VOICE                            active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+                                                Fa0/5, Fa0/6, Fa0/7, Fa0/8
+                                                Fa0/9, Fa0/10, Fa0/11, Fa0/12
+99   MGMT                             active    
+100  PRINTERS-IOT                     active    Fa0/13, Fa0/14, Fa0/15, Fa0/16
+                                                Fa0/17
+999  NATIVE-BLACKHOLE                 active    Fa0/18, Fa0/19, Fa0/20, Fa0/21
+                                                Fa0/22, Fa0/23, Fa0/24
+1002 fddi-default                     active    
+1003 token-ring-default               active    
+1004 fddinet-default                  active    
+1005 trnet-default                    active    
+
+Trunk interface:
+
+BLD1-ACC-02#sh int trunk 
+Port        Mode         Encapsulation  Status        Native vlan
+Po2         on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po2         30,70,99-100
+
+Port        Vlans allowed and active in management domain
+Po2         30,70,99,100
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po2         30,70,99,100
+
+EtherChannel:
+
+BLD1-ACC-02#sh etherchannel summary 
+Flags:  D - down        P - in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      f - failed to allocate aggregator
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+2      Po2(SU)           LACP   Gig0/1(P) Gig0/2(P) 
+

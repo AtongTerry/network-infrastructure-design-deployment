@@ -1,0 +1,64 @@
+OSPF neighbor:
+
+BLD1-RTR-01#sh ip ospf neighbor 
+
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.10.0.38        0   FULL/  -        00:00:37    10.10.0.38      GigabitEthernet0/0/2
+10.10.0.1         0   FULL/  -        00:00:37    10.10.0.34      GigabitEthernet0/0/1
+
+Ip route:
+
+BLD1-RTR-01#sh ip route 
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - IS-IS, L1 - IS-IS level-1, L2 - IS-IS level-2, ia - IS-IS inter area
+       * - candidate default, U - per-user static route, o - ODR
+       P - periodic downloaded static route
+
+Gateway of last resort is 203.0.113.1 to network 0.0.0.0
+
+     10.0.0.0/8 is variably subnetted, 6 subnets, 4 masks
+O       10.10.0.0/27 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+C       10.10.0.32/30 is directly connected, GigabitEthernet0/0/1
+L       10.10.0.33/32 is directly connected, GigabitEthernet0/0/1
+C       10.10.0.36/30 is directly connected, GigabitEthernet0/0/2
+L       10.10.0.37/32 is directly connected, GigabitEthernet0/0/2
+O       10.10.0.40/29 [110/2] via 10.10.0.38, 4294967273:4294967280:4294967239, GigabitEthernet0/0/2
+O    192.168.0.0/24 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+     192.168.1.0/25 is subnetted, 2 subnets
+O       192.168.1.0/25 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.1.128/25 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+     192.168.2.0/24 is variably subnetted, 8 subnets, 4 masks
+O       192.168.2.0/26 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.2.64/27 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.2.96/27 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.2.128/27 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.2.160/27 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.2.192/28 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.2.208/28 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+O       192.168.2.224/29 [110/2] via 10.10.0.34, 4294967273:4294967280:4294967239, GigabitEthernet0/0/1
+     192.168.3.0/27 is subnetted, 1 subnets
+O       192.168.3.0/27 [110/2] via 10.10.0.38, 4294967273:4294967280:4294967239, GigabitEthernet0/0/2
+     203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks
+C       203.0.113.0/30 is directly connected, GigabitEthernet0/0/0
+L       203.0.113.2/32 is directly connected, GigabitEthernet0/0/0
+S*   0.0.0.0/0 [1/0] via 203.0.113.1
+
+IP NAT translations:
+
+BLD1-RTR-01#sh ip nat translations 
+Pro  Inside global     Inside local       Outside local      Outside global
+icmp 203.0.113.2:1024  192.168.3.2:1      8.8.8.8:1          8.8.8.8:1024
+icmp 203.0.113.2:1025  192.168.3.2:2      8.8.8.8:2          8.8.8.8:1025
+icmp 203.0.113.2:1026  192.168.3.2:3      8.8.8.8:3          8.8.8.8:1026
+icmp 203.0.113.2:1027  192.168.3.2:4      8.8.8.8:4          8.8.8.8:1027
+icmp 203.0.113.2:1     192.168.2.210:1    8.8.8.8:1          8.8.8.8:1
+icmp 203.0.113.2:2     192.168.2.210:2    8.8.8.8:2          8.8.8.8:2
+icmp 203.0.113.2:3     192.168.2.210:3    8.8.8.8:3          8.8.8.8:3
+icmp 203.0.113.2:4     192.168.2.210:4    8.8.8.8:4          8.8.8.8:4
+
+
+

@@ -1,0 +1,69 @@
+- Ip on Logistics
+
+C:\>ipconfig
+
+FastEthernet0 Connection:(default port)
+
+   Connection-specific DNS Suffix..: campus.lab
+   Link-local IPv6 Address.........: FE80::207:ECFF:FE8B:5956
+   IPv6 Address....................: ::
+   IPv4 Address....................: 192.168.3.2
+   Subnet Mask.....................: 255.255.255.224
+   Default Gateway.................: ::
+                                     192.168.3.1
+
+Bluetooth Connection:
+
+   Connection-specific DNS Suffix..: campus.lab
+   Link-local IPv6 Address.........: ::
+   IPv6 Address....................: ::
+   IPv4 Address....................: 0.0.0.0
+   Subnet Mask.....................: 0.0.0.0
+   Default Gateway.................: ::
+                                     0.0.0.0
+
+- Logistics (192.168.3.2) ping to dns server (192.168.2.226) (PASS)
+
+C:\>ping 192.168.2.226
+
+Pinging 192.168.2.226 with 32 bytes of data:
+
+Request timed out.
+Reply from 192.168.2.226: bytes=32 time<1ms TTL=125
+Reply from 192.168.2.226: bytes=32 time<1ms TTL=125
+Reply from 192.168.2.226: bytes=32 time=1ms TTL=125
+
+Ping statistics for 192.168.2.226:
+    Packets: Sent = 4, Received = 3, Lost = 1 (25% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 1ms, Average = 0ms
+
+- Logistics (192.168.3.2) ping to HR PC (192.168.2.210) (Fails)
+
+C:\>ping 192.168.2.210
+
+Pinging 192.168.2.210 with 32 bytes of data:
+
+Reply from 192.168.3.1: Destination host unreachable.
+Reply from 192.168.3.1: Destination host unreachable.
+Reply from 192.168.3.1: Destination host unreachable.
+Reply from 192.168.3.1: Destination host unreachable.
+
+Ping statistics for 192.168.2.210:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+
+- Logistics (192.168.3.2) ping to 10.10.0.1 (vlan 99) (Fails)
+
+C:\>ping 10.10.0.1
+
+Pinging 10.10.0.1 with 32 bytes of data:
+
+Reply from 192.168.3.1: Destination host unreachable.
+Reply from 192.168.3.1: Destination host unreachable.
+Reply from 192.168.3.1: Destination host unreachable.
+Reply from 192.168.3.1: Destination host unreachable.
+
+Ping statistics for 10.10.0.1:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
