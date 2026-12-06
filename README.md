@@ -108,28 +108,48 @@ Addressing is allocated with VLSM from two pools: `192.168.0.0/16` for hosts (su
 | Phase | Focus | Folder | Status |
 |---|---|---|---|
 | 0 | Repo and tool setup | root | Complete |
-| 1 | Requirements, IP/VLAN plan, standards, logical diagram | `Planning/` | In progress |
+| 1 | Requirements, IP/VLAN plan, standards, logical diagram | `Planning/` | Complete |
 | 2 | Site survey, BOM, inventory, rack elevation, UPS sizing, project plan, checklists | `Pre-deployment/` | Pending |
-| 3 | Build the virtual topology | `Configs/` | Pending |
-| 4 | Config template and device staging | `Configs/` | Pending |
-| 5 | Wireless configuration | `Configs/` | Pending |
-| 6 | Testing | `Testing/` | Pending |
+| 3 | Build the virtual topology | `Configs/` | Complete |
+| 4 | Config template and device staging | `Configs/` | Complete |
+| 5 | Wireless configuration | `Configs/` | Complete |
+| 6 | Testing | `Testing/` | Complete |
 | 7 | Troubleshooting log | `Troubleshooting/` | Pending |
 | 8 | Coordination documents | `Coordination/` | Pending |
 | 9 | Handoff package | `Handoff/` | Pending |
 | 10 | Final README, release, and publish | root | Pending |
 
-## Testing summary *(pending)*
+## Testing summary
 
-Results are added after Phase 6, for example: "XX of XX tests passed on the first run; YY required fixes (see the troubleshooting log)."
+I built a 44-test matrix covering Layer 1/2, addressing, routing, ACL policy, device security and resilience, and recorded evidence for each test (screenshots and CLI output).
 
-## Troubleshooting highlights *(pending)*
-
-| # | Symptom | Root cause | Fix |
+| Category | Tests | Passed | Failed |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| Layer 1 and 2 | 8 | 8 | 0 |
+| Addressing | 13 | 13 | 0 |
+| Routing | 8 | 8 | 0 |
+| Policy (ACLs) | 7 | 7 | 0 |
+| Security | 4 | 4 | 0 |
+| Resilience | 4 | 4 | 0 |
+| **Total** | **44** | **44** | **0** |
+
+- Full matrix: [`Testing/test-matrix.xlsx`](Testing/test-matrix.xlsx)
+- Evidence: [`Testing/evidence/`](Testing/evidence/)
+- Per-device command output: [`Testing/`](Testing/)
+
+Example evidence, guest isolation (the guest ACL drops traffic to private subnets, shown by the rising match counters):
+
+![Guest ACL counters](Testing/evidence/End-End/ACL-ping-matches.png)
+
+## Troubleshooting highlights
+
+Full write-ups are in [`Troubleshooting/Troubleshooting-log.md`](Troubleshooting/Troubleshooting-log.md).
+
+| Symptom | Root cause | Fix |
+|---|---|---|
+| Hosts on VLAN 10 got no DHCP address while other VLANs did | DHCP snooping on the Port-channel uplinks dropped the core's DHCP replies; Packet Tracer cannot trust a Port-channel | Removed snooping from the Building 1 switches and documented the real-hardware configuration |
+| 8.8.8.8 unreachable; core had no default route although OSPF was FULL | WAN interface on BLD1-RTR-01 was down, so the static default route was never installed and nothing was originated into OSPF | Re-made the WAN link; the core learned `O*E2 0.0.0.0/0` |
+| Guest ACL appeared missing from the interface | Packet Tracer does not show `ip access-group` in `show running-config` or `show ip interface` | Verified enforcement with ACL match counters and ping results |
 
 ## How to reproduce *(pending)*
 
