@@ -23,8 +23,8 @@ Created a different username (`admin1`) with the same privilege and password and
 ## Verification
 `ssh -l admin1 10.10.0.1` from an IT PC reaches `BLD1-CORE-01#`. Telnet is refused.
 
-Evidence: `Testing/evidence/End-End/SSH.png`.
-Evidence: `Testing/evidence/End-End/telnet.png`.
+[Evidence](../Testing/evidence/End-End/SSH.png)
+[Evidence](../Testing/evidence/End-End/telnet.png)
 
 ## Prevention
 Compare a failing account with a working one before changing more settings. Test logins from a second device to separate client from server problems.

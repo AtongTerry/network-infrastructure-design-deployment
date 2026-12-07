@@ -23,7 +23,7 @@ Ran `no shutdown` on core Gi0/1. The adjacency reformed and the default route re
 ## Verification
 `show ip ospf neighbor` shows FULL and the core table shows `O*E2 0.0.0.0/0` again.
 
-Evidence: `Testing/evidence/End-End/transit-link.png`.
+[Evidence](../Testing/evidence/End-End/transit-link.png)
 
 ## Prevention
 Documented as a known single point of failure. The recommendation is a second core and edge router with HSRP or VRRP, and a second routed uplink.
