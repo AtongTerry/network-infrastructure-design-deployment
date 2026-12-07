@@ -114,7 +114,7 @@ Addressing is allocated with VLSM from two pools: `192.168.0.0/16` for hosts (su
 | 4 | Config template and device staging | `Configs/` | Complete |
 | 5 | Wireless configuration | `Configs/` | Complete |
 | 6 | Testing | `Testing/` | Complete |
-| 7 | Troubleshooting log | `Troubleshooting/` | Pending |
+| 7 | Troubleshooting log | `Troubleshooting/` | Complete |
 | 8 | Coordination documents | `Coordination/` | Pending |
 | 9 | Handoff package | `Handoff/` | Pending |
 | 10 | Final README, release, and publish | root | Pending |
