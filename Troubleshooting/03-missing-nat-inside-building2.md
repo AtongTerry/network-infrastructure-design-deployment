@@ -22,7 +22,7 @@ Restored `ip nat inside` on Gi0/0/2 and saved the configuration.
 - **During the fault:** after `no ip nat inside` on Gi0/0/2, the ping timed out 4 of 4 and no new translations appeared.
 - **After the fix:** with `ip nat inside` restored, the ping returned 4 of 4 replies and `show ip nat translations` showed new entries for 192.168.3.3 (203.0.113.2 to 8.8.8.8).
 
-![Ip Nat Evidence](Testing/evidence/End-End/ip-nat.png)
+![Ip Nat Evidence](../Testing/evidence/End-End/ip-nat.png)
 
 ## Prevention
 Mark every interface that carries internal traffic as `ip nat inside` when it is added, and include a NAT check for each building in the post-change tests.
