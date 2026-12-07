@@ -25,7 +25,7 @@ Ran `no shutdown` on the interface. OSPF reformed and the routes returned.
 - **During the break:** `show ip route` showed `Gateway of last resort is not set` and only connected and local routes (10.10.0.36/30, 10.10.0.40/29 and 192.168.3.0/27).
 - **After `no shutdown`:** the OSPF adjacency returned to FULL (after LOADING) and `show ip route` showed `O*E2 0.0.0.0/0 [110/1] via 10.10.0.37` with the Building 1 subnets back.
 
-[Evidence](../Testing/evidence/End-End/Building-link.png)
+[Evidence Building Link](../Testing/evidence/End-End/Building-link.png)
 
 ## Prevention
 Documented as a known issue. The recommendation is a second inter-building path.
